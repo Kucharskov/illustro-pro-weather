@@ -14,32 +14,58 @@ The skin currently shows:
 
 * Current weather status (in selected language)
 * Current temperature
-* Feels-like temperature
+* Feels-like temperature (inline or as a separate row)
 * Atmospheric pressure
+* Humidity (optional)
+* Wind speed (optional)
 
 The widget uses the **OpenWeather API** as the data source and refreshes weather information periodically to avoid unnecessary API requests.
+Clicking the title opens the OpenWeather map for your location.
 
 ## Configuration
 
-Before using the skin, you need to configure your OpenWeather API key.
-
-Open the `.ini` file and locate the `[Variables]` section:
+All settings are in one file: `@Resources/Settings.inc`. Open it and edit the `[Variables]` section, then refresh the skin.
 
 ```ini
 latitude=50.286263
 longitude=19.104078
 language=pl
 appid=YOUR_API_KEY
+units=metric
 ```
-
-Update the values:
 
 * `latitude` — your location latitude
 * `longitude` — your location longitude
 * `language` — language code used by OpenWeather (for example `en`, `pl`, `de`)
 * `appid` — your OpenWeather API key
+* `units` — `metric` or `imperial`
 
 You can get an API key by creating an account on the OpenWeather website.
+The key in the repository is a shared demo key and may stop working at any time, so please use your own.
+
+Fonts and colors (`fontName`, `textSize`, `colorBar`, `colorText`) are in the same file.
+
+## Layout
+
+There is a single skin, `Weather/Weather.ini`. What it shows is controlled by variables in `Settings.inc`:
+
+* `feelsLikeMode=0` — feels-like temperature hidden
+* `feelsLikeMode=1` — inline, like `12° (~10°)` (default)
+* `feelsLikeMode=2` — separate "feels like" row
+* `showHumidity=1` / `0` — show or hide the humidity row
+* `showWind=1` / `0` — show or hide the wind row
+
+Rows are moved up automatically when something is hidden, and the skin shrinks with them.
+
+## Units
+
+Set `units=imperial` to get Fahrenheit and mph. The symbols shown next to the values are just labels, so change them too:
+
+```ini
+units=imperial
+unitTemp=°F
+unitWind=mph
+```
 
 ## Language
 
@@ -57,10 +83,12 @@ This affects values returned by the API, such as:
 * `few clouds` › `małe zachmurzenie`
 * `light rain` › `lekki deszcz`
 
-The widget labels are **not translated automatically**. I was too lazy to add a language system for the static text, so you need to translate these manually in the `.ini` file if you want to use another language.
+All widget labels (`labelTitle`, `labelPressure`, `labelWind`, units and so on) are variables in `Settings.inc`, so translating the skin is a one-place edit. Polish is the default and the file contains a commented English example.
+Missing values are shown as `labelNA` (`N/A` by default).
 
-Simply edit the `Text=` values in the meter sections to match your preferred language.
+## Editing
 
+The `.ini` and `.inc` files are saved as **UTF-16 LE with BOM**, so characters like `°`, `ś` or `ł` work on any Windows locale. Keep this encoding when you edit them (Notepad does it when you choose "UTF-16 LE" in the Save As dialog).
 
 ## Credits
 
