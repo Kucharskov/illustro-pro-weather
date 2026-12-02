@@ -1,97 +1,108 @@
 <p align="center">
-  <img src="resources/image.png" alt="Screenshoot"> <img src="resources/image2.png" alt="Screenshoot">
+  <img src="resources/banner.png" alt="Illustro PRO weather widget" width="800">
 </p>
 
 # Illustro PRO weather widget
 
-A minimal Rainmeter weather skin displaying live weather conditions using the OpenWeather API.
+A small [Rainmeter](https://www.rainmeter.net/) skin that shows live weather from OpenWeather on your desktop, in the dark-panel-with-blue-bars look of the *Illustro Pro* style.
 
-## About
+**[⬇ Download the latest .rmskin](https://github.com/Kucharskov/illustro-pro-weather/releases/latest)** — double-click it and Rainmeter installs and loads the skin.
 
-This repo contains a lightweight weather widget for [Rainmeter](https://www.rainmeter.net/) that displays current weather information directly on your desktop.
+## What's new in 1.1
 
-The skin currently shows:
+* **One settings file.** Location, API key, language, units, layout, fonts and colors all live in `@Resources/Settings.inc`.
+* **Labels are variables**, so translating the skin is a one-place edit. Polish stays the default, an English block is ready to uncomment.
+* **One skin, a few switches.** `feelsLikeMode` picks hidden / inline / separate row, and humidity, wind and a weather icon can each be turned on or off.
+* **Click the title** to open the OpenWeather forecast for your city.
+* **Tougher parsing, any locale.** Every value is read on its own, so a missing or reordered field no longer blanks the whole widget. Files are UTF-16, so `°`, `ś` and `ł` render on any Windows locale.
+* **A proper `.rmskin`** that keeps your settings when you upgrade.
+* **A little sibling for a Nokia N-Gage.** Yes, really. [Scroll down](#pogoda-for-nokia-n-gage-).
 
-* Current weather status (in selected language)
-* Current temperature
-* Feels-like temperature (inline or as a separate row)
-* Atmospheric pressure
-* Humidity (optional)
-* Wind speed (optional)
+Everything else, including how to move your settings from 1.0, is in the [changelog](CHANGELOG.md).
 
-The widget uses the **OpenWeather API** as the data source and refreshes weather information periodically to avoid unnecessary API requests.
-Clicking the title opens the OpenWeather map for your location.
+<p align="center">
+  <img src="resources/variants.png" alt="The skin in its feels-like variants, with and without humidity and wind" width="800">
+</p>
+
+<p align="center"><em>Same skin, different switches: feels-like inline, as a row, or not at all; humidity and wind optional.</em></p>
+
+### The original 1.0 look
+
+The skin started like this, and the 1.1 default (`feelsLikeMode=1`, extra rows off) is still the same size.
+
+<p align="center">
+  <img src="resources/image.png" alt="Original 1.0 screenshot" width="220"> &nbsp;
+  <img src="resources/image2.png" alt="Original 1.0 screenshot, second variant" width="220">
+</p>
+
+## Install
+
+**The easy way:** download the `.rmskin` from the [latest release](https://github.com/Kucharskov/illustro-pro-weather/releases/latest) and double-click it.
+
+**The manual way:** copy this repo's `Weather` and `@Resources` folders into `Documents\Rainmeter\Skins\illustro-pro-weather\`, then refresh Rainmeter and load `Weather\Weather.ini` from *Manage*.
+
+Upgrading from 1.0? Your settings moved, see the [changelog](CHANGELOG.md#upgrading-from-100).
 
 ## Configuration
 
-All settings are in one file: `@Resources/Settings.inc`. Open it and edit the `[Variables]` section, then refresh the skin.
+Open `@Resources/Settings.inc`, edit the `[Variables]` section and refresh the skin.
 
-```ini
-latitude=50.286263
-longitude=19.104078
-language=pl
-appid=YOUR_API_KEY
-units=metric
-```
+| Key | What it does |
+| --- | --- |
+| `latitude`, `longitude` | Your location in decimal degrees |
+| `language` | Language of the weather description returned by OpenWeather (`en`, `pl`, `de`, ...) |
+| `appid` | Your OpenWeather API key (see below) |
+| `units` | `metric` or `imperial`. With `imperial` also set `unitTemp=°F` and `unitWind=mph`, they are just labels |
+| `feelsLikeMode` | `0` hidden, `1` inline like `12° (~10°)` (default), `2` separate row |
+| `showHumidity`, `showWind` | `1` shows the row, `0` hides it |
+| `showIcon` | `1` shows the pixel-art weather icon in the title bar, `0` hides it |
 
-* `latitude` — your location latitude
-* `longitude` — your location longitude
-* `language` — language code used by OpenWeather (for example `en`, `pl`, `de`)
-* `appid` — your OpenWeather API key
-* `units` — `metric` or `imperial`
+Rows move up when something is hidden, and the skin shrinks with them. Fonts and colors (`fontName`, `textSize`, `colorBar`, `colorText`) are in the same file.
 
-You can get an API key by creating an account on the OpenWeather website.
-The key in the repository is a shared demo key and may stop working at any time, so please use your own.
+**About the API key.** The key in the repo is a shared demo key and may stop working at any time. Please [get your own](https://openweathermap.org/), it's free.
 
-Fonts and colors (`fontName`, `textSize`, `colorBar`, `colorText`) are in the same file.
+**Translating.** `language` only affects what OpenWeather sends back (`light rain` becomes `lekki deszcz`). The skin's own text (`labelTitle`, `labelPressure`, `labelWind`, `labelNA` and friends) lives in the same file, so the "language system" is just variables (no longer too lazy, but still not fancy). Uncomment the English block, or write your own.
 
-## Layout
+**Editing tip.** The `.ini` and `.inc` files are saved as **UTF-16 LE with BOM**. Keep it that way: in Notepad choose *Save As → Encoding: UTF-16 LE*.
 
-There is a single skin, `Weather/Weather.ini`. What it shows is controlled by variables in `Settings.inc`:
+## Pogoda for Nokia N-Gage 📱
 
-* `feelsLikeMode=0` — feels-like temperature hidden
-* `feelsLikeMode=1` — inline, like `12° (~10°)` (default)
-* `feelsLikeMode=2` — separate "feels like" row
-* `showHumidity=1` / `0` — show or hide the humidity row
-* `showWind=1` / `0` — show or hide the wind row
-* `showIcon=1` / `0` — show or hide the weather icon in the title bar (pixel-art icons from `@Resources/Icons`, the same set as the N-Gage app; `tools/make-skin-icons.py` redraws them)
+<p align="center">
+  <img src="resources/ngage-photo-clock.png" alt="Pogoda running on a Nokia N-Gage" width="520">
+</p>
 
-Rows are moved up automatically when something is hidden, and the skin shrinks with them.
+You know that N-Gage in the drawer. The taco phone, the one you held sideways to make a call. Too much of a collector's item to sell, too slow for anything modern. So it got a job: **desk weather station**. A native Symbian app with a big clock, the date, a weather icon, temperature, humidity, wind, sunrise and sunset, in the same dark panel with blue bars as the skin.
 
-## Units
+If it runs on Symbian 6.1, it runs anywhere.
 
-Set `units=imperial` to get Fahrenheit and mph. The symbols shown next to the values are just labels, so change them too:
+<p align="center">
+  <img src="resources/ngage-screens.png" alt="Pogoda screens: clock page, details page, night palette" width="520">
+</p>
 
-```ini
-units=imperial
-unitTemp=°F
-unitWind=mph
-```
+It also has a night mode: it dims to red after dark, so your desk doesn't turn into a lamp.
 
-## Language
+<p align="center">
+  <img src="resources/ngage-photo-night.png" alt="Pogoda in its dim night palette" width="520">
+</p>
 
-The weather status returned by the OpenWeather API can be translated automatically by changing the `language` variable in the configuration.
+Build and install instructions, configuration and a few words about its battery are in [symbian/README.md](symbian/README.md).
 
-Example:
+## Releasing
 
-```ini
-language=pl
-```
+For the maintainer:
 
-This affects values returned by the API, such as:
+1. Bump `Version` in `Weather/Weather.ini` and add a matching `## x.y.z` section to `CHANGELOG.md`.
+2. `git tag v1.1.0 && git push --tags`
 
-* `clear sky` › `bezchmurnie`
-* `few clouds` › `małe zachmurzenie`
-* `light rain` › `lekki deszcz`
-
-All widget labels (`labelTitle`, `labelPressure`, `labelWind`, units and so on) are variables in `Settings.inc`, so translating the skin is a one-place edit. Polish is the default and the file contains a commented English example.
-Missing values are shown as `labelNA` (`N/A` by default).
-
-## Editing
-
-The `.ini` and `.inc` files are saved as **UTF-16 LE with BOM**, so characters like `°`, `ś` or `ł` work on any Windows locale. Keep this encoding when you edit them (Notepad does it when you choose "UTF-16 LE" in the Save As dialog).
+The release workflow builds the `.rmskin` and the N-Gage `.sis`, and publishes a GitHub release with the changelog section as its notes. It runs with minimal permissions and only official actions pinned to commit SHAs.
 
 ## Credits
 
 This skin is based on the **Illustro Pro** Rainmeter style created by **pein**.
 The original source/link for the Illustro Pro skin is no longer available, but the visual style and structure of this project are based on that work.
+
+* Weather data by [OpenWeather](https://openweathermap.org/).
+* N-Gage photo by Evan-Amos, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Nokia-NGage-Front-Flat.jpg).
+* N-Gage app toolchain: [N-Gage SDK](https://github.com/ngagesdk/ngage-toolchain) and [GnuPoc](https://github.com/mstorsjo/gnupoc-package).
+
+The skin is released under CC BY-NC-SA 3.0, as stated in its metadata.
