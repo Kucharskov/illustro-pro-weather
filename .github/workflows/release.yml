@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rmskin:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build Rainmeter package
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            version="${GITHUB_REF_NAME#v}"
+            python3 tools/make-rmskin.py --version "$version"
+          else
+            python3 tools/make-rmskin.py
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rmskin
+          path: dist/*.rmskin
+          if-no-files-found: error
+
+  ngage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/symbian-toolchain
+          key: symbian-toolchain-${{ runner.os }}-${{ hashFiles('symbian/build.sh') }}
+      - name: Build N-Gage installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          symbian/build.sh
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="$(python3 -c 'from pathlib import Path; import re; print(re.search(r"(?im)^\s*Version\s*=\s*(\S+)\s*$", Path("Weather/Weather.ini").read_text(encoding="utf-16")).group(1))')"
+          fi
+          mv symbian/build/pogoda.sis "symbian/build/pogoda_${version}.sis"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ngage
+          path: symbian/build/pogoda_*.sis
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [rmskin, ngage]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: artifacts
+      - name: Prepare release files and notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          version="${tag#v}"
+          python3 - "$version" <<'PY'
+          from pathlib import Path
+          import sys
+          version = sys.argv[1]
+          lines = Path("CHANGELOG.md").read_text(encoding="utf-8").splitlines()
+          start = next((i for i, line in enumerate(lines) if line.strip() == f"## {version}"), None)
+          if start is None:
+              raise SystemExit(f"CHANGELOG.md has no ## {version} section")
+          end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+          Path("notes.md").write_text("\n".join(lines[start:end]).strip() + "\n", encoding="utf-8")
+          PY
+          mkdir -p release-files
+          cp "artifacts/rmskin/illustro-pro-weather_${version}.rmskin" release-files/
+          cp "artifacts/ngage/pogoda_${version}.sis" release-files/
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          gh release create "$tag" release-files/* --title "illustro PRO weather $tag" --notes-file notes.md
