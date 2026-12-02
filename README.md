@@ -28,7 +28,7 @@ Everything else, including how to move your settings from 1.0, is in the [change
 
 ### The original 1.0 look
 
-The skin started like this, and the 1.1 default (`feelsLikeMode=1`, extra rows off) is still the same size.
+The skin started like this. With `feelsLikeMode=1` and the extra rows off, 1.1 is still exactly the same size.
 
 <p align="center">
   <img src="resources/image.png" alt="Original 1.0 screenshot" width="220"> &nbsp;
