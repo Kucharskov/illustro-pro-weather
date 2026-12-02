@@ -1,0 +1,7 @@
+NAME POGO
+
+#include <eikon.rh>
+
+RESOURCE RSS_SIGNATURE {}
+RESOURCE TBUF { buf = ""; }
+RESOURCE EIK_APP_INFO {}

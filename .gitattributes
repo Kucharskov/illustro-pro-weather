@@ -1,2 +1,2 @@
-*.ini -text
-*.inc -text
+Weather/*.ini -text
+@Resources/*.inc -text

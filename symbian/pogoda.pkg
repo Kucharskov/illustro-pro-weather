@@ -1,0 +1,9 @@
+&EN
+#{"Pogoda"},(0x0f7d9a64),1,1,0
+(0x101f6f88),0,0,0,{"Series60ProductID"}
+
+"pogoda.app"-"!:\System\Apps\Pogoda\pogoda.app"
+"pogoda.rsc"-"!:\System\Apps\Pogoda\pogoda.rsc"
+"pogoda.aif"-"!:\System\Apps\Pogoda\pogoda.aif"
+"weather.mbm"-"!:\System\Apps\Pogoda\weather.mbm"
+"pogoda.ini"-"!:\System\Apps\Pogoda\pogoda.ini"

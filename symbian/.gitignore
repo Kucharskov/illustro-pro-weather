@@ -1,0 +1,15 @@
+/build/
+/.symbian/
+*.sis
+*.sisx
+*.elf
+*.exe
+*.rom
+*.rpkg
+*.dmp
+*.vpl
+*.fpsx
+*.key
+*.pem
+.env
+.env.*
