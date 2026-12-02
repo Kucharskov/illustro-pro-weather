@@ -77,46 +77,6 @@ their capitals), `°` and `…` are present. In the small font the accented capi
 (Ż, Ó, Ś, …) are drawn at about x-height so the accent fits in the cell. They
 look small, but they are not missing.
 
-## Emulator setup (headless)
-
-Used the EKA2L1 Linux build `master-c1d921acc` (AppImage extracted). It needs
-glibc 2.43, so on Ubuntu 24.04 it ran through an Ubuntu 26.04 glibc loader
-unpacked into the toolchain directory. `Xvfb` and `libOpenGL.so.0` came from
-the Ubuntu `xvfb` and `libopengl0` packages unpacked with `dpkg-deb -x`, no root.
-
-```sh
-emu="$HOME/symbian-toolchain/emulator"
-"$emu/local/usr/bin/Xvfb" :77 -nolock -nolisten tcp -auth "$emu/run/xauth" \
-    -screen 0 640x480x24 &
-export DISPLAY=:77 XAUTHORITY="$emu/run/xauth"
-export XDG_CONFIG_HOME="$emu/pogoda-config" XDG_DATA_HOME="$emu/pogoda-data"
-export XDG_CACHE_HOME="$emu/cache" XDG_RUNTIME_DIR="$emu/run" TMPDIR="$emu/tmp"
-export LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=xcb
-export QT_PLUGIN_PATH="$emu/squashfs-root/usr/plugins"
-ulib="$emu/glibc-2.43/usr/lib/x86_64-linux-gnu"
-"$ulib/ld-linux-x86-64.so.2" \
-    --library-path "$ulib:$emu/squashfs-root/usr/lib:$emu/local/usr/lib/x86_64-linux-gnu" \
-    "$emu/squashfs-root/usr/bin/eka2l1_qt" --debug-control-port 37874
-```
-
-The device is added once from your own firmware dump (`SYM.ROM`) through the
-EKA2L1 device wizard. Keep the dump out of the repository.
-
-The debug control port is a small HTTP API, handy for scripted testing:
-
-```sh
-A=http://127.0.0.1:37874; J='Content-Type: application/json'
-curl -X POST -H "$J" $A/v1/apps -d '{"path":"/abs/path/build/pogoda.sis"}'   # install
-curl -X POST $A/v1/apps/0x0F7D9A64/launch
-curl -X POST -H "$J" $A/v1/input/key -d '{"key":"lsk"}'                     # lsk, rsk, ok
-curl -o shot.png $A/v1/screenshot                                    # 176×208 PNG
-curl $A/v1/session                                                   # lastExit.fatal
-```
-
-The SIS installs to `E:` in this emulator profile, so the INI is under
-`data/drives/nem-4/e/System/Apps/Pogoda/` in the EKA2L1 data directory.
-
-
 ## Network background
 
 - The SDK exposes `RSocket`/`RHostResolver` but no HTTP client API for this

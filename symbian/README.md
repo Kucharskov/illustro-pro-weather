@@ -135,14 +135,14 @@ backlight itself.
 - The N-Gage has no Wi-Fi. If you have no 2G data, the `server`/`port` keys let
   you point the app at your own HTTP relay.
 
-## Emulator testing
+## Testing
 
-[EKA2L1](https://github.com/EKA2L1/EKA2L1) runs the app well. You need a
-firmware dump from your own N-Gage (see the EKA2L1 wiki on
-[dumping the ROM](https://github.com/EKA2L1/EKA2L1/wiki/Dumping-the-ROM-and-ROFS)).
-Install `build/pogoda.sis` via **File → Install → Package** and launch
-**Pogoda**. The softkeys map to F1/F2 by default. The emulator uses your PC's
-network, so live data works. More details are in [docs/NOTES.md](docs/NOTES.md).
+Test it on your own N-Gage 🙂 Copy `build/pogoda.sis` to the phone, install it,
+start **Pogoda** and look out of the window to compare.
+
+If your N-Gage is buried too deep in the drawer,
+[EKA2L1](https://github.com/EKA2L1/EKA2L1) runs the app as well, with firmware
+from your own device. The emulator uses your PC's network, so live data works.
 
 ## Credits
 
