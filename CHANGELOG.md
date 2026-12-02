@@ -28,6 +28,9 @@ apart when OpenWeather changes its mind about field order.
   `showWind`).
 * **Units** — `units=metric` or `units=imperial`, with matching symbols
   (`unitTemp`, `unitWind`, ...).
+* **Weather icon** in the title bar — the same pixel-art set as the N-Gage
+  app, picked from the `icon` code in the API response (`na` when it's
+  missing). Switch it off with `showIcon=0`.
 * **Click the title** to open the OpenWeather forecast page for your city
   (with a tooltip, `labelTooltip`). The city comes straight from the API
   response; if it's missing, you get the weather map instead.

@@ -54,6 +54,7 @@ There is a single skin, `Weather/Weather.ini`. What it shows is controlled by va
 * `feelsLikeMode=2` — separate "feels like" row
 * `showHumidity=1` / `0` — show or hide the humidity row
 * `showWind=1` / `0` — show or hide the wind row
+* `showIcon=1` / `0` — show or hide the weather icon in the title bar (pixel-art icons from `@Resources/Icons`, the same set as the N-Gage app; `tools/make-skin-icons.py` redraws them)
 
 Rows are moved up automatically when something is hidden, and the skin shrinks with them.
 
